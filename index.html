@@ -4,16 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <!-- TODO: add CookieHub consent manager + re-gate the Google tag below on "statistics" consent once compliance work is done -->
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RYPTHXEJRL"></script>
+<!-- Google Analytics: only loads after the visitor accepts cookies (see js/main.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-RYPTHXEJRL');
+    window.loadAnalytics = function () {
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RYPTHXEJRL';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-RYPTHXEJRL');
+    };
+    try { if (localStorage.getItem('cookieConsent') === 'accepted') window.loadAnalytics(); } catch (e) {}
   </script>
 
   <title>Rebecca Cleaton Hair | Hair Salon in Tring, Hertfordshire</title>
@@ -120,6 +125,7 @@
     <div class="hidden md:flex items-center gap-10">
       <a href="#about"    class="nav-link nav-link-light">About</a>
       <a href="#services" class="nav-link nav-link-light">Services</a>
+      <a href="/hair-colour" class="nav-link nav-link-light">Colour</a>
       <a href="#gallery"  class="nav-link nav-link-light">Gallery</a>
       <a href="#contact"  class="nav-link nav-link-light">Contact</a>
     </div>
@@ -138,6 +144,7 @@
   <div id="mobileMenu" class="mobile-menu md:hidden bg-sage-800 border-t border-sage-700 px-8 flex flex-col gap-5">
     <a href="#about"    class="nav-link nav-link-light">About</a>
     <a href="#services" class="nav-link nav-link-light">Services</a>
+    <a href="/hair-colour" class="nav-link nav-link-light">Colour</a>
     <a href="#gallery"  class="nav-link nav-link-light">Gallery</a>
     <a href="#contact"  class="nav-link nav-link-light">Contact</a>
     <a href="#booking" class="btn-light text-center mt-2">Book Now</a>
@@ -493,7 +500,11 @@
       <!-- Booking form -->
       <div class="border border-sage-200 rounded-2xl p-8 bg-white/60">
         <p class="font-display text-2xl font-light text-sage-800 mb-6">Send a Message</p>
-        <form id="bookingForm" class="space-y-4" novalidate>
+        <!-- Formspree form: manage at formspree.io -->
+        <form id="bookingForm" class="space-y-4" action="https://formspree.io/f/xvovvkay" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New booking enquiry — Rebecca Cleaton Hair"/>
+          <!-- Honeypot: hidden from people, catches spam bots -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
           <div>
             <label for="name" class="sr-only">Your Name</label>
             <input id="name" name="name" type="text" placeholder="Your Name" required
@@ -526,6 +537,7 @@
           <button type="submit" class="btn-sage w-full text-center">
             Book Appointment
           </button>
+          <p id="formStatus" role="alert" class="hidden text-sm font-light text-red-700"></p>
         </form>
       </div>
     </div>
@@ -548,6 +560,7 @@
       <div class="flex gap-8">
         <a href="#about"    class="nav-link" style="color:#a9c3a6;">About</a>
         <a href="#services" class="nav-link" style="color:#a9c3a6;">Services</a>
+        <a href="/hair-colour" class="nav-link" style="color:#a9c3a6;">Colour</a>
         <a href="#gallery"  class="nav-link" style="color:#a9c3a6;">Gallery</a>
         <a href="#contact"  class="nav-link" style="color:#a9c3a6;">Contact</a>
       </div>
@@ -565,7 +578,8 @@
     </div>
 
     <div class="border-t border-sage-700 mt-10 pt-8 flex flex-col md:flex-row items-center justify-center gap-4">
-      <p class="text-sage-500 font-light text-xs tracking-widest uppercase">© 2025 Rebecca Cleaton Hair. All rights reserved.</p>
+      <p class="text-sage-500 font-light text-xs tracking-widest uppercase">© 2026 Rebecca Cleaton Hair. All rights reserved.</p>
+      <button type="button" data-cookie-settings class="text-sage-500 hover:text-gold font-light text-xs tracking-widest uppercase underline underline-offset-4">Cookie settings</button>
     </div>
   </div>
 </footer>

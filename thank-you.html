@@ -4,16 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <!-- TODO: add CookieHub consent manager + re-gate the Google tag below on "statistics" consent once compliance work is done -->
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RYPTHXEJRL"></script>
+<!-- Google Analytics: only loads after the visitor accepts cookies (see js/main.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-RYPTHXEJRL');
+    window.loadAnalytics = function () {
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RYPTHXEJRL';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-RYPTHXEJRL');
+    };
+    try { if (localStorage.getItem('cookieConsent') === 'accepted') window.loadAnalytics(); } catch (e) {}
   </script>
 
   <title>Thank You | Rebecca Cleaton Hair</title>
@@ -126,7 +131,8 @@
     </div>
 
     <div class="border-t border-sage-700 mt-10 pt-8 flex flex-col md:flex-row items-center justify-center gap-4">
-      <p class="text-sage-500 font-light text-xs tracking-widest uppercase">© 2025 Rebecca Cleaton Hair. All rights reserved.</p>
+      <p class="text-sage-500 font-light text-xs tracking-widest uppercase">© 2026 Rebecca Cleaton Hair. All rights reserved.</p>
+      <button type="button" data-cookie-settings class="text-sage-500 hover:text-gold font-light text-xs tracking-widest uppercase underline underline-offset-4">Cookie settings</button>
     </div>
   </div>
 </footer>
