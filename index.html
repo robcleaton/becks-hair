@@ -20,7 +20,11 @@
   <meta name="description" content="Rebecca Cleaton Hair is a hair salon in Tring, Hertfordshire, offering bespoke cuts, blow dries, colour and treatments since 2015."/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://www.rebeccacleatonhair.co.uk/"/>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23476b45'%3ER%3C/text%3E%3C/svg%3E"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#2e442e"/>
 
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Rebecca Cleaton Hair | Hair Salon in Tring, Hertfordshire"/>
@@ -46,7 +50,19 @@
     "@type": "HairSalon",
     "name": "Rebecca Cleaton Hair",
     "url": "https://www.rebeccacleatonhair.co.uk/",
-    "image": "https://www.rebeccacleatonhair.co.uk/og-image.jpg",
+    "@id": "https://www.rebeccacleatonhair.co.uk/#salon",
+    "image": [
+      "https://www.rebeccacleatonhair.co.uk/og-image.jpg",
+      "https://www.rebeccacleatonhair.co.uk/images/salon-reception.webp",
+      "https://www.rebeccacleatonhair.co.uk/images/salon-styling-stations.webp"
+    ],
+    "logo": "https://www.rebeccacleatonhair.co.uk/icon-512.png",
+    "description": "A calm, creative hair salon in Tring, Hertfordshire, offering bespoke cuts, blow dries, colour and treatments since 2015.",
+    "foundingDate": "2015",
+    "founder": { "@type": "Person", "name": "Rebecca Cleaton" },
+    "currenciesAccepted": "GBP",
+    "geo": { "@type": "GeoCoordinates", "latitude": 51.789038, "longitude": -0.671459 },
+    "hasMap": "https://www.google.com/maps?q=54a+Western+Road,+Tring,+HP23+6BZ",
     "telephone": "+447398714505",
     "email": "hello@rebeccacleatonhair.co.uk",
     "priceRange": "££",
@@ -63,7 +79,31 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00" }
     ],
-    "sameAs": ["https://www.instagram.com/hairbyrebeccacleaton/", "https://www.facebook.com/people/HairbyRebeccacleaton/100088168683678/"]
+    "sameAs": ["https://www.instagram.com/hairbyrebeccacleaton/", "https://www.facebook.com/people/HairbyRebeccacleaton/100088168683678/"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Hair services",
+      "itemListElement": [
+        { "@type": "OfferCatalog", "name": "Cut & Style", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Blow dry (short)" }, "price": "33", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Blow dry (long)" }, "price": "40", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cut & blow dry" }, "price": "60", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Restyle" }, "price": "70", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fringe trim" }, "price": "5", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultation" }, "price": "0", "priceCurrency": "GBP" }
+        ]},
+        { "@type": "OfferCatalog", "name": "Treatments", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Olaplex treatment" }, "price": "20", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conditioning treatment" }, "price": "15", "priceCurrency": "GBP" }
+        ]},
+        { "@type": "OfferCatalog", "name": "Colour", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tint regrowth (short)" }, "price": "53", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tint regrowth (long)" }, "price": "63", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Whole head tint (short)" }, "price": "63", "priceCurrency": "GBP" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Whole head tint (long)" }, "price": "78", "priceCurrency": "GBP" }
+        ]}
+      ]
+    }
   }
   </script>
 </head>
@@ -126,7 +166,7 @@
 
     <!-- Text -->
     <div>
-      <p class="section-label fade-up delay-1">Premium Hair Studio</p>
+      <p class="section-label fade-up delay-1">Hair Salon in Tring</p>
       <h1 class="hero-title text-6xl lg:text-8xl text-cream mt-4 fade-up delay-2">
         Calm Space.<br/>
         <em class="text-sage-300">Beautiful</em><br/>
@@ -162,21 +202,16 @@
     <!-- Hero image -->
     <div class="relative hidden lg:block">
       <div class="w-full aspect-[3/4] rounded-[2rem] overflow-hidden shadow-2xl relative">
-        <img src="images/salon-reception.jpeg"
-             alt="Reception at Rebecca Cleaton Hair in Tring, with a crystal chandelier, product shelves and a rustic wooden desk"
-             class="absolute inset-0 w-full h-full object-cover" width="1200" height="1600" fetchpriority="high"/>
+        <!-- Hero image is hidden below lg; the empty source stops mobiles downloading it -->
+        <picture>
+          <source media="(max-width: 1023px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>
+          <img src="images/salon-reception.webp"
+               alt="Reception at Rebecca Cleaton Hair in Tring, with a crystal chandelier, product shelves and a rustic wooden desk"
+               class="absolute inset-0 w-full h-full object-cover" width="1200" height="1600" fetchpriority="high"/>
+        </picture>
         <!-- Gold accent -->
         <div class="absolute top-6 right-6 w-16 h-16 rounded-full border border-gold/40 flex items-center justify-center bg-cream/20 backdrop-blur-sm">
           <div class="w-10 h-10 rounded-full bg-gold/20"></div>
-        </div>
-      </div>
-
-      <!-- Floating badge -->
-      <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl px-6 py-4 shadow-xl border border-sage-100">
-        <p class="section-label">Award Winning</p>
-        <p class="font-display text-xl font-light text-sage-700 mt-1">London Hair Awards</p>
-        <div class="flex gap-1 mt-2">
-          <span class="text-gold text-sm">★★★★★</span>
         </div>
       </div>
     </div>
@@ -191,7 +226,7 @@
 
     <!-- Left: image composition -->
     <div class="relative reveal">
-      <img src="images/salon-styling-stations.jpeg"
+      <img src="images/salon-styling-stations.webp"
            alt="Bright styling stations with round mirrors and grey chairs at the Tring salon"
            class="w-3/4 aspect-square object-cover rounded-3xl" width="1600" height="1200" loading="lazy"/>
       <div class="absolute bottom-0 right-0 w-1/2 aspect-square bg-gradient-to-br from-sage-100 to-cream border border-sage-200 rounded-3xl flex items-center justify-center shadow-lg">
@@ -362,19 +397,19 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 reveal">
       <div class="aspect-[3/4] rounded-2xl overflow-hidden">
-        <img src="images/salon-wash-basins.jpeg"
+        <img src="images/salon-wash-basins.webp"
              alt="Wash basins beside a sunny window and dark patterned wallpaper" class="w-full h-full object-cover" width="1200" height="1600" loading="lazy"/>
       </div>
       <div class="aspect-[3/4] rounded-2xl overflow-hidden mt-8">
-        <img src="images/salon-mirror-station-2.jpeg"
+        <img src="images/salon-mirror-station-2.webp"
              alt="Round mirror and wooden shelf with a hairdryer, coffee and a small plant" class="w-full h-full object-cover" width="1200" height="1600" loading="lazy"/>
       </div>
       <div class="aspect-[3/4] rounded-2xl overflow-hidden">
-        <img src="images/salon-archway-view-2.jpeg"
+        <img src="images/salon-archway-view-2.webp"
              alt="View through a navy archway to styling chairs by the window" class="w-full h-full object-cover" width="1600" height="1200" loading="lazy"/>
       </div>
       <div class="aspect-[3/4] rounded-2xl overflow-hidden mt-8">
-        <img src="images/salon-coffee-and-scissors.jpeg"
+        <img src="images/salon-coffee-and-scissors.webp"
              alt="A latte beside hairdressing scissors and a comb on the station shelf" class="w-full h-full object-cover" width="1600" height="1200" loading="lazy"/>
       </div>
     </div>
@@ -428,7 +463,7 @@
         <div class="border border-sage-200 rounded-2xl p-6 bg-white/60">
           <p class="section-label">Contact</p>
           <p class="font-body font-light text-sage-700 mt-2">📞 <a href="tel:+447398714505" class="hover:text-gold transition-colors">07398 714505</a></p>
-          <p class="font-body font-light text-sage-700 mt-1">✉️ hello@rebeccacleatonhair.co.uk</p>
+          <p class="font-body font-light text-sage-700 mt-1">✉️ <a href="mailto:hello@rebeccacleatonhair.co.uk" class="hover:text-gold transition-colors">hello@rebeccacleatonhair.co.uk</a></p>
         </div>
         <div class="border border-sage-200 rounded-2xl overflow-hidden bg-white/60">
           <div class="h-48">
