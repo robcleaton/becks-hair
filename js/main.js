@@ -29,7 +29,7 @@ if (bookingForm) {
   const statusEl = document.getElementById('formStatus');
 
   const showError = () => {
-    statusEl.textContent = "Sorry, your message didn't send. Please try again, or call us on 07398 714505.";
+    statusEl.textContent = "Sorry, your message didn't send. Please try again, or call me on 07398 714505.";
     statusEl.classList.remove('hidden');
   };
 
@@ -92,7 +92,7 @@ if (bookingForm) {
   banner.innerHTML = `
     <p class="font-display text-2xl font-light text-cream">Cookies</p>
     <p class="text-sm font-light leading-relaxed mt-2">
-      We'd like to use Google Analytics cookies to see how visitors use our site so we can improve it.
+      I'd like to use Google Analytics cookies to see how visitors use my site so I can improve it.
       They're only set if you accept, and you can change your mind any time via “Cookie settings” at the bottom of the page.
     </p>
     <div class="flex gap-3 mt-5">
