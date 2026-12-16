@@ -178,17 +178,68 @@ body::before {
   border-left: 2px solid #c9a96e;
 }
 
-/* "Read more reviews" toggle */
-.reviews-more > summary {
-  display: block;
-  width: fit-content;
-  margin: 0 auto;
-  cursor: pointer;
-  list-style: none;
+/* Reviews carousel: 1 per view on phones, 2 on tablets, 3 on desktop */
+.review-track {
+  --per-view: 1;
+  --gap: 2rem;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  transition: opacity 0.5s ease;
 }
-.reviews-more > summary::-webkit-details-marker { display: none; }
-.reviews-more:not([open]) .when-open,
-.reviews-more[open] .when-closed { display: none; }
+.review-track.is-fading { opacity: 0; }
+.review-track::-webkit-scrollbar { display: none; }
+@media (min-width: 768px)  { .review-track { --per-view: 2; } }
+@media (min-width: 1024px) { .review-track { --per-view: 3; } }
+.review-slide {
+  flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+  scroll-snap-align: start;
+}
+/* Long reviews are trimmed until "Read full review" is pressed */
+.review-text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+}
+.review-toggle {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: #c9a96e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.review-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+/* The button is larger than the dot it draws, so it's easy to tap */
+.review-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 2rem;
+  height: 2.75rem;
+}
+.review-dot::before {
+  content: '';
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid #a9c3a6;
+  border-radius: 50%;
+  transition: background 0.3s, border-color 0.3s;
+}
+.review-dot:hover::before { background: #a9c3a6; }
+.review-dot[aria-current]::before { background: #c9a96e; border-color: #c9a96e; }
+.review-track:focus-visible,
+.review-dot:focus-visible,
+.review-toggle:focus-visible { outline: 2px solid #c9a96e; outline-offset: 3px; }
 
 /* Scroll-reveal via intersection observer */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
