@@ -178,6 +178,18 @@ body::before {
   border-left: 2px solid #c9a96e;
 }
 
+/* "Read more reviews" toggle */
+.reviews-more > summary {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  cursor: pointer;
+  list-style: none;
+}
+.reviews-more > summary::-webkit-details-marker { display: none; }
+.reviews-more:not([open]) .when-open,
+.reviews-more[open] .when-closed { display: none; }
+
 /* Scroll-reveal via intersection observer */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
